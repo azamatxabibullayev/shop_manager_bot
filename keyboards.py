@@ -1,4 +1,5 @@
-from aiogram.types import ReplyKeyboardMarkup, KeyboardButton, InlineKeyboardMarkup, InlineKeyboardButton
+from aiogram.types import ReplyKeyboardMarkup, KeyboardButton
+from aiogram.utils.keyboard import InlineKeyboardBuilder
 
 
 def main_menu_keyboard():
@@ -27,7 +28,8 @@ def admin_menu_keyboard():
 
 
 def shops_inline_keyboard(shops: list):
-    kb = InlineKeyboardMarkup(row_width=3)
+    builder = InlineKeyboardBuilder()
     for shop in shops:
-        kb.insert(InlineKeyboardButton(text=f"{shop['shop_number']}", callback_data=f"shop_{shop['id']}"))
-    return kb
+        builder.button(text=f"{shop['shop_number']}", callback_data=f"shop_{shop['id']}")
+    builder.adjust(3)
+    return builder.as_markup()
