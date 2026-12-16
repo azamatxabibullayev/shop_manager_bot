@@ -2,7 +2,7 @@ from aiogram import types, Router
 from aiogram.filters import Command
 from aiogram.fsm.state import State, StatesGroup
 from aiogram.fsm.context import FSMContext
-from config import ADMIN_ID
+from config import ADMIN_IDS
 from keyboards import admin_menu_keyboard
 from database import get_connection
 
@@ -11,7 +11,7 @@ admin_router = Router()
 
 @admin_router.message(Command("start"))
 async def start_handler(message: types.Message):
-    if message.from_user.id == ADMIN_ID:
+    if message.from_user.id in ADMIN_IDS:
         await message.answer("Admin panelga hush kelibsiz!", reply_markup=admin_menu_keyboard())
     else:
         await message.answer("Assalomu alaykum! Siz admin emassiz. Iltimos, tegishli bo'limlardan foydalaning.")
@@ -19,7 +19,7 @@ async def start_handler(message: types.Message):
 
 @admin_router.message(Command("admin"))
 async def admin_panel(message: types.Message):
-    if message.from_user.id != ADMIN_ID:
+    if message.from_user.id not in ADMIN_IDS:
         await message.answer("Sizda ushbu funksiyaga kirish huquqi yo'q!")
         return
     await message.answer("Admin panelga hush kelibsiz!", reply_markup=admin_menu_keyboard())
@@ -39,7 +39,7 @@ class ShopRegistration(StatesGroup):
 
 @admin_router.message(lambda msg: msg.text == "Do'konlarni ro'yhatga olish")
 async def begin_shop_registration(message: types.Message, state: FSMContext):
-    if message.from_user.id != ADMIN_ID:
+    if message.from_user.id not in ADMIN_IDS:
         await message.answer("Ushbu funksiya faqat admin uchun!")
         return
     await message.answer("Iltimos, do'kon raqamini kiriting:")
@@ -150,7 +150,7 @@ class TariffUpdate(StatesGroup):
 
 @admin_router.message(lambda msg: msg.text == "Tariflarni o'zgartirish")
 async def begin_tariff_update(message: types.Message, state: FSMContext):
-    if message.from_user.id != ADMIN_ID:
+    if message.from_user.id not in ADMIN_IDS:
         await message.answer("Ushbu funksiya faqat admin uchun!")
         return
     await message.answer("Qaysi oy uchun tarifni yangilamoqchisiz? (masalan: 2025-01)")
@@ -202,7 +202,7 @@ async def process_tariff_rate(message: types.Message, state: FSMContext):
 
 @admin_router.message(lambda msg: msg.text == "Statistika")
 async def show_statistics(message: types.Message):
-    if message.from_user.id != ADMIN_ID:
+    if message.from_user.id not in ADMIN_IDS:
         await message.answer("Ushbu funksiya faqat admin uchun!")
         return
     conn = get_connection()
