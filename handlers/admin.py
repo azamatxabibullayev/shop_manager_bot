@@ -218,7 +218,7 @@ async def show_statistics(message: types.Message):
         unpaid_count = cursor.fetchone()["unpaid_count"] or 0
 
         text = (
-            f"**Statistika hisobotlari**\n\n"
+            f"<b>Statistika hisobotlari</b>\n\n"
             f"Xizmat to'lovlari bo'yicha umumiy miqdor: {service_total}\n"
             f"Elektr energiya hisoblari bo'yicha umumiy miqdor: {electric_total}\n"
             f"To'lanmagan monitoring holatlar soni: {unpaid_count}"
